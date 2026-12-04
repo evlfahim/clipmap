@@ -21,3 +21,4 @@
 - 2026-12-04 23:11 Step 16 done: Added exportTaskJSON to clipmap-core (task + clip trail with link/clip ids, capture times, types, titles), wired it into the web app's task JSON export (replacing the bare JSON.stringify), added 2 unit tests (102/102 pass), full build (core tsc + extension + web vite) succeeds.
 - 2026-12-04 23:11 Reviewer: 8/10. A well-scoped, fully-checked-off local-first clipboard map with a clean framework-agnostic core, storage layer, search, and multi-format export that clearly differentiates itself from flat clipboard managers.
 - 2026-12-04 23:12 Demo: the app didn't start for screenshots.
+- 2026-12-04 23:12 Writer: Rewrote README.md for GitHub discovery: one-line pitch, comparison table vs Clipto/django-notekeeper/ClipboardPlus/tnote, features, install/run, tests, plugin-usage section, keyboard shortcuts, and an honest screenshots note (no docs/screenshots/ exist). Added CHANGELOG.md with 0.1.0 features. No code changed.
