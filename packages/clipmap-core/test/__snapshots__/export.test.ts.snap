@@ -1,0 +1,196 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Markdown export > exports a clip 1`] = `
+"# Clip
+
+### Hello world
+
+- **Type:** text
+- **Captured:** 2026-01-01 10:00:00Z
+- **Source:** example.com · Chrome
+- **Tags:** #work
+
+Hello world
+second line
+"
+`;
+
+exports[`Markdown export > exports a code clip 1`] = `
+"# Clip
+
+### const x = 1;
+
+- **Type:** code
+- **Captured:** 2026-01-02 10:00:00Z
+
+\`\`\`
+const x = 1;
+\`\`\`
+"
+`;
+
+exports[`Markdown export > exports a task with clip trail 1`] = `
+"# Task: Ship it
+
+- **Status:** todo
+- **Due:** 2026-02-01 00:00:00Z
+- **Tags:** #urgent
+
+Do the thing
+
+## Clip trail
+
+- 2026-01-01 10:00:00Z — Hello world
+"
+`;
+
+exports[`Markdown export > exports a task with no clips 1`] = `
+"# Task: Ship it
+
+- **Status:** todo
+- **Due:** 2026-02-01 00:00:00Z
+- **Tags:** #urgent
+
+Do the thing
+
+## Clip trail
+
+_No clips linked._
+"
+`;
+
+exports[`Markdown export > exports an image clip 1`] = `
+"# Clip
+
+### Image (image/png)
+
+- **Type:** image
+- **Captured:** 2026-01-03 10:00:00Z
+
+_Image image/png (10x10)_
+"
+`;
+
+exports[`Markdown export > exports the whole map 1`] = `
+"# ClipMap Export
+
+Generated: 2026-01-04T00:00:00.000Z
+
+## Clips (3)
+
+### Hello world
+
+- **Type:** text
+- **Captured:** 2026-01-01 10:00:00Z
+- **Source:** example.com · Chrome
+- **Tags:** #work
+
+Hello world
+second line
+
+### const x = 1;
+
+- **Type:** code
+- **Captured:** 2026-01-02 10:00:00Z
+
+\`\`\`
+const x = 1;
+\`\`\`
+
+### Image (image/png)
+
+- **Type:** image
+- **Captured:** 2026-01-03 10:00:00Z
+
+_Image image/png (10x10)_
+
+## Notes (1)
+
+### My note
+
+- **Status:** active
+- **Tags:** #idea
+
+Some body text
+
+## Tasks (1)
+
+### Ship it
+
+- **Status:** todo
+- **Due:** 2026-02-01 00:00:00Z
+- **Tags:** #urgent
+
+Do the thing
+
+**Clip trail:**
+- 2026-01-01 10:00:00Z — Hello world
+"
+`;
+
+exports[`PDF export > snapshots the clip PDF 1`] = `
+"%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 297 >>
+stream
+BT
+/F1 11 Tf
+48 794 Td
+16 TL
+(CLIP) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(Hello world) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(- **Type:** text) Tj
+T*
+(- **Captured:** 2026-01-01 10:00:00Z) Tj
+T*
+(- **Source:** example.com ? Chrome) Tj
+T*
+(- **Tags:** #work) Tj
+T*
+() Tj
+T*
+(Hello world) Tj
+T*
+(second line) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+659
+%%EOF"
+`;

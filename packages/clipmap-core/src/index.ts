@@ -13,3 +13,4 @@ export * from './provenance';
 export * from './notes';
 export * from './linkage';
 export * from './search';
+export * from './export';

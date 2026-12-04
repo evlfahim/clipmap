@@ -23,3 +23,6 @@ Many-to-many links between clips and notes/tasks/code snippets. `createLink`/`va
 
 ## Search (clipmap-core)
 `searchAll(query, { clips, notes, tasks })` performs full-text-ish search across clips, notes and tasks. Tokenizes the query, matches case-insensitively across weighted fields (titles/tags > content > provenance), returns `SearchResult[]` sorted by score with `matches` (field, start, end, term) and a `snippet` around the first match. `highlight(text, query)` splits text into `{ text, match }` segments for UI highlighting.
+
+## Export (clipmap-core)
+`exportClipMarkdown(clip)`, `exportTaskMarkdown(task, links, clips)`, `exportMapMarkdown({ clips, notes, tasks, links, generatedAt? })` produce Markdown. `exportClipJSON(clip)` and `exportMapJSON({ ... })` produce JSON (map export includes `version` and `exportedAt`). `exportClipPDF(clip)`, `exportTaskPDF(task, links, clips)`, `exportMapPDF({ ... })` produce a dependency-free single-page-per-section PDF (Helvetica, WinAnsi-safe text).
