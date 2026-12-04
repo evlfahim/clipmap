@@ -143,7 +143,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
 endobj
 5 0 obj
-<< /Length 297 >>
+<< /Length 281 >>
 stream
 BT
 /F1 11 Tf
@@ -161,13 +161,13 @@ T*
 T*
 () Tj
 T*
-(- **Type:** text) Tj
+(- Type: text) Tj
 T*
-(- **Captured:** 2026-01-01 10:00:00Z) Tj
+(- Captured: 2026-01-01 10:00:00Z) Tj
 T*
-(- **Source:** example.com ? Chrome) Tj
+(- Source: example.com ? Chrome) Tj
 T*
-(- **Tags:** #work) Tj
+(- Tags: #work) Tj
 T*
 () Tj
 T*
@@ -191,6 +191,6 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-659
+643
 %%EOF"
 `;

@@ -227,15 +227,26 @@ function renderPdf(lines: string[]): string {
   return pdf;
 }
 
+function stripMarkdownEmphasis(s: string): string {
+  return s
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/(?<![\w])\*([^*]+)\*(?![\w])/g, '$1')
+    .replace(/(?<![\w])_([^_]+)_(?![\w])/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^\s*[-*]\s+/gm, '- ')
+    .trim();
+}
+
 function markdownToPdfLines(md: string): string[] {
   const lines: string[] = [];
   for (const raw of md.split('\n')) {
     const trimmed = raw.trimEnd();
-    if (trimmed.startsWith('# ')) lines.push(trimmed.slice(2).toUpperCase(), '');
-    else if (trimmed.startsWith('## ')) lines.push(trimmed.slice(3).toUpperCase(), '');
-    else if (trimmed.startsWith('### ')) lines.push(trimmed.slice(4), '');
+    if (trimmed.startsWith('# ')) lines.push(stripMarkdownEmphasis(trimmed.slice(2)).toUpperCase(), '');
+    else if (trimmed.startsWith('## ')) lines.push(stripMarkdownEmphasis(trimmed.slice(3)).toUpperCase(), '');
+    else if (trimmed.startsWith('### ')) lines.push(stripMarkdownEmphasis(trimmed.slice(4)), '');
     else if (trimmed.startsWith('```')) lines.push('');
-    else lines.push(trimmed);
+    else lines.push(stripMarkdownEmphasis(trimmed));
   }
   const out: string[] = [];
   for (const l of lines) out.push(...wrapText(l, MAX_CHARS));
