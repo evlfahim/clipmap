@@ -33,7 +33,7 @@ Core logic (capture, provenance, linking, export) lives in a separate 'clipmap-c
 - [x] 2. Implement clip model (id, type, content, image blob, source URL/app, timestamp, tags) with validation and unit tests
 - [x] 3. Implement provenance capture: record source URL, app/context, and timestamp on capture; add tests for missing/unknown sources
 - [x] 4. Implement notes and tasks models with tags and CRUD in core; add unit tests
-- [ ] 5. Implement clip-to-note/task/code linkage (many-to-many) with tests for link/unlink and trail queries
+- [x] 5. Implement clip-to-note/task/code linkage (many-to-many) with tests for link/unlink and trail queries
 - [ ] 6. Build search module: full-text-ish search across clips, notes, tasks with match highlighting; add tests
 - [ ] 7. Implement export module: Markdown, JSON, and PDF export of a clip/task/map; add snapshot tests
 - [ ] 8. Build the web app (Vite + React): clip feed, provenance panel, notes/tasks view, search bar, export button

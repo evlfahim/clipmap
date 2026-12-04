@@ -17,3 +17,6 @@ Local-first clipboard map: captures every copy/screenshot with provenance (sourc
 
 ## Notes & tasks (clipmap-core)
 `createNote`/`updateNote`/`validateNote` for markdown notes (title, body, status `draft|active|archived`, tags). `createTask`/`updateTask`/`validateTask` for tasks (title, description, status `todo|in-progress|done`, tags, optional dueDate). Both normalize tags (lowercased, deduped), validate input, and bump `updatedAt` on update. Errors throw `NoteValidationError`/`TaskValidationError` with an `issues` array.
+
+## Clip linkage (clipmap-core)
+Many-to-many links between clips and notes/tasks/code snippets. `createLink`/`validateLink` for link objects (`clipId`, `targetType: 'note'|'task'|'code'`, `targetId`, `createdAt`). `addLink` (dedupes on clip+target triple), `removeLink`, `linksForClip`, `linksForTarget`, and `trailForTarget` (ordered clip trail for a target, sorted by capture time, with optional clip lookup). Errors throw `LinkValidationError`.
