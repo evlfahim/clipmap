@@ -5,12 +5,15 @@
   "description": "Local-first clipboard map with provenance and task linkage",
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
     "build": "npm run build --workspaces",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p packages/clipmap-core"
+    "typecheck": "tsc --noEmit -p packages/clipmap-core",
+    "dev": "npm run dev --workspace clipmap-web",
+    "build:web": "npm run build --workspace clipmap-web"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

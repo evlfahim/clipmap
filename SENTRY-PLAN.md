@@ -36,7 +36,7 @@ Core logic (capture, provenance, linking, export) lives in a separate 'clipmap-c
 - [x] 5. Implement clip-to-note/task/code linkage (many-to-many) with tests for link/unlink and trail queries
 - [x] 6. Build search module: full-text-ish search across clips, notes, tasks with match highlighting; add tests
 - [x] 7. Implement export module: Markdown, JSON, and PDF export of a clip/task/map; add snapshot tests
-- [ ] 8. Build the web app (Vite + React): clip feed, provenance panel, notes/tasks view, search bar, export button
+- [x] 8. Build the web app (Vite + React): clip feed, provenance panel, notes/tasks view, search bar, export button
 - [ ] 9. Wire local-first storage (IndexedDB) with load/save and JSON import/export; add integration tests
 - [ ] 10. Add keyboard shortcuts (capture, search, export) and a quick-capture overlay; verify manually
 - [ ] 11. Add browser extension shell (Manifest V3) that imports clipmap-core and shares the same storage model

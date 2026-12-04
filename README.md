@@ -4,13 +4,16 @@ Local-first clipboard map: captures every copy/screenshot with provenance (sourc
 
 ## Layout
 - `packages/clipmap-core` — framework-agnostic core library (no DOM deps)
-- Web app and browser extension will consume the core (see SENTRY-PLAN.md)
+- `apps/web` — Vite + React web app (clip feed, provenance panel, notes/tasks, search, export)
+- Browser extension will consume the core (see SENTRY-PLAN.md)
 
 ## Develop
 - `npm install`
 - `npm test` — run Vitest suite
 - `npm run typecheck` — typecheck clipmap-core
 - `npm run build` — build workspace packages
+- `npm run dev` — start the web app (Vite dev server on :5173)
+- `npm run build:web` — typecheck + build the web app
 
 ## Clip model (clipmap-core)
 `createClip(input)` builds a validated `Clip` (id, type, content, image, provenance, tags, timestamps). `validateClip(clip)` returns a list of issues; `updateClip(clip, patch)` applies a validated patch and bumps `updatedAt`. Types: `text`, `image`, `link`, `code`. Tags are normalized (lowercased, deduped) and must match `/^[\p{L}\p{N}][\p{L}\p{N} _-]{0,63}$/u`.
@@ -26,3 +29,6 @@ Many-to-many links between clips and notes/tasks/code snippets. `createLink`/`va
 
 ## Export (clipmap-core)
 `exportClipMarkdown(clip)`, `exportTaskMarkdown(task, links, clips)`, `exportMapMarkdown({ clips, notes, tasks, links, generatedAt? })` produce Markdown. `exportClipJSON(clip)` and `exportMapJSON({ ... })` produce JSON (map export includes `version` and `exportedAt`). `exportClipPDF(clip)`, `exportTaskPDF(task, links, clips)`, `exportMapPDF({ ... })` produce a dependency-free single-page-per-section PDF (Helvetica, WinAnsi-safe text).
+
+## Web app (apps/web)
+Vite + React + TypeScript. Consumes `clipmap-core` via the workspace. Features: clip feed with type badges and tags, provenance side panel (source app/URL, capture time, linked targets), notes/tasks tabs with link-to-clip, full-text search with highlighting, quick-capture overlay (C), export menu (E) for Markdown/JSON/PDF of the map, selected clip, or a task. Keyboard: `⌘/Ctrl+K` focuses search, `C` opens capture, `E` toggles export, `Esc` closes.
