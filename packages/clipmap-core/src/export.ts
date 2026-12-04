@@ -1,8 +1,8 @@
-import type { Clip } from './clip';
-import type { Note, Task } from './notes';
-import type { Link } from './linkage';
-import { trailForTarget } from './linkage';
-import { describeProvenance, isUnknownSource } from './provenance';
+import type { Clip } from './clip.js';
+import type { Note, Task } from './notes.js';
+import type { Link } from './linkage.js';
+import { trailForTarget } from './linkage.js';
+import { describeProvenance, isUnknownSource } from './provenance.js';
 
 export interface ExportMapInput {
   clips?: readonly Clip[];

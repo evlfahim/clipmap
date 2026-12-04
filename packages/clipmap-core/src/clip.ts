@@ -1,4 +1,4 @@
-import { captureProvenance } from './provenance';
+import { captureProvenance } from './provenance.js';
 
 export type ClipType = 'text' | 'image' | 'link' | 'code';
 

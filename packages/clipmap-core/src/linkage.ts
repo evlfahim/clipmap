@@ -1,4 +1,4 @@
-import type { Clip } from './clip';
+import type { Clip } from './clip.js';
 
 export type LinkTargetType = 'note' | 'task' | 'code';
 

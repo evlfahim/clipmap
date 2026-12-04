@@ -1,5 +1,5 @@
-import type { ClipProvenance } from './clip';
-import { ClipValidationError } from './clip';
+import type { ClipProvenance } from './clip.js';
+import { ClipValidationError } from './clip.js';
 
 export interface ProvenanceInput {
   sourceUrl?: string;

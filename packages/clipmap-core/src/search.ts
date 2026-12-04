@@ -1,5 +1,5 @@
-import type { Clip } from './clip';
-import type { Note, Task } from './notes';
+import type { Clip } from './clip.js';
+import type { Note, Task } from './notes.js';
 
 export type SearchResultType = 'clip' | 'note' | 'task';
 

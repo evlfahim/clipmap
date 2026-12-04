@@ -1,9 +1,9 @@
-import type { Clip } from './clip';
-import type { Note, Task } from './notes';
-import type { Link } from './linkage';
-import { validateClip } from './clip';
-import { validateNote, validateTask } from './notes';
-import { validateLink } from './linkage';
+import type { Clip } from './clip.js';
+import type { Note, Task } from './notes.js';
+import type { Link } from './linkage.js';
+import { validateClip } from './clip.js';
+import { validateNote, validateTask } from './notes.js';
+import { validateLink } from './linkage.js';
 
 export interface MapData {
   clips: Clip[];
