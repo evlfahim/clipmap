@@ -52,7 +52,7 @@ describe('createClip', () => {
 
   it('records provenance', () => {
     const clip = createClip({ type: 'code', content: 'const a = 1;', sourceUrl: 'https://example.com', sourceApp: 'VS Code' });
-    expect(clip.provenance.sourceUrl).toBe('https://example.com');
+    expect(clip.provenance.sourceUrl).toBe('https://example.com/');
     expect(clip.provenance.sourceApp).toBe('VS Code');
   });
 

@@ -1,3 +1,5 @@
+import { captureProvenance } from './provenance';
+
 export type ClipType = 'text' | 'image' | 'link' | 'code';
 
 export const CLIP_TYPES: readonly ClipType[] = ['text', 'image', 'link', 'code'];
@@ -102,7 +104,10 @@ export function validateClip(input: unknown): string[] {
   if (typeof prov !== 'object' || prov === null) issues.push('provenance is required');
   else {
     if (typeof prov.capturedAt !== 'string' || !isValidDateString(prov.capturedAt)) issues.push('provenance.capturedAt must be a valid date string');
-    if (prov.sourceUrl !== undefined && typeof prov.sourceUrl !== 'string') issues.push('provenance.sourceUrl must be a string');
+    if (prov.sourceUrl !== undefined) {
+      if (typeof prov.sourceUrl !== 'string') issues.push('provenance.sourceUrl must be a string');
+      else { try { new URL(prov.sourceUrl); } catch { issues.push('provenance.sourceUrl must be a valid URL'); } }
+    }
     if (prov.sourceApp !== undefined && typeof prov.sourceApp !== 'string') issues.push('provenance.sourceApp must be a string');
   }
   if (!Array.isArray(c.tags)) issues.push('tags must be an array');
@@ -144,11 +149,7 @@ export function createClip(input: CreateClipInput): Clip {
     type: input.type,
     content: input.content ?? '',
     image: input.image,
-    provenance: {
-      sourceUrl: input.sourceUrl,
-      sourceApp: input.sourceApp,
-      capturedAt: new Date(capturedAt).toISOString(),
-    },
+    provenance: captureProvenance({ sourceUrl: input.sourceUrl, sourceApp: input.sourceApp, capturedAt }),
     tags,
     createdAt: now,
     updatedAt: now,

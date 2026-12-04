@@ -9,3 +9,4 @@ export function createCore(): ClipMapCore {
 }
 
 export * from './clip';
+export * from './provenance';
