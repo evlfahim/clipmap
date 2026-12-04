@@ -30,7 +30,7 @@ Core logic (capture, provenance, linking, export) lives in a separate 'clipmap-c
 
 ## Steps
 - [x] 1. Set up repo: npm init, TypeScript, Vitest, and a clipmap-core package skeleton; run tests to confirm green
-- [ ] 2. Implement clip model (id, type, content, image blob, source URL/app, timestamp, tags) with validation and unit tests
+- [x] 2. Implement clip model (id, type, content, image blob, source URL/app, timestamp, tags) with validation and unit tests
 - [ ] 3. Implement provenance capture: record source URL, app/context, and timestamp on capture; add tests for missing/unknown sources
 - [ ] 4. Implement notes and tasks models with tags and CRUD in core; add unit tests
 - [ ] 5. Implement clip-to-note/task/code linkage (many-to-many) with tests for link/unlink and trail queries

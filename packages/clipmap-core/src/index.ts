@@ -7,3 +7,5 @@ export interface ClipMapCore {
 export function createCore(): ClipMapCore {
   return { version: CORE_VERSION };
 }
+
+export * from './clip';

@@ -11,3 +11,6 @@ Local-first clipboard map: captures every copy/screenshot with provenance (sourc
 - `npm test` — run Vitest suite
 - `npm run typecheck` — typecheck clipmap-core
 - `npm run build` — build workspace packages
+
+## Clip model (clipmap-core)
+`createClip(input)` builds a validated `Clip` (id, type, content, image, provenance, tags, timestamps). `validateClip(clip)` returns a list of issues; `updateClip(clip, patch)` applies a validated patch and bumps `updatedAt`. Types: `text`, `image`, `link`, `code`. Tags are normalized (lowercased, deduped) and must match `/^[\p{L}\p{N}][\p{L}\p{N} _-]{0,63}$/u`.

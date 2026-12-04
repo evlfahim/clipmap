@@ -1,0 +1,1 @@
+- 2026-12-04 22:33 Step 1 done: Repo scaffolded: npm workspaces with packages/clipmap-core (TypeScript, ESM, strict), Vitest configured at root, skeleton core (createCore/CORE_VERSION) with 2 passing tests, typecheck clean, README added.
