@@ -46,6 +46,7 @@ export default function App() {
   const [selectedClipId, setSelectedClipId] = useState<string | null>(null);
   const [captureOpen, setCaptureOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
   // load from IndexedDB on mount
@@ -97,7 +98,8 @@ export default function App() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); searchRef.current?.focus(); }
       else if (!typing && e.key.toLowerCase() === 'c') { e.preventDefault(); setCaptureOpen(true); }
       else if (!typing && e.key.toLowerCase() === 'e') { e.preventDefault(); setExportOpen((v) => !v); }
-      else if (e.key === 'Escape') { setCaptureOpen(false); setExportOpen(false); }
+      else if (!typing && e.key === '?') { e.preventDefault(); setHelpOpen((v) => !v); }
+      else if (e.key === 'Escape') { setCaptureOpen(false); setExportOpen(false); setHelpOpen(false); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -161,6 +163,7 @@ export default function App() {
           <input ref={searchRef} placeholder="Search clips, notes, tasks… (⌘K)" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         <button className="btn secondary" onClick={() => setCaptureOpen(true)}>+ Capture (C)</button>
+        <button className="btn secondary" onClick={() => setHelpOpen(true)} title="Keyboard shortcuts">?</button>
         <button className="btn secondary" onClick={exportMapFile}>Export map</button>
         <label className="btn secondary" style={{ cursor: 'pointer' }}>Import map<input type="file" accept="application/json" style={{ display: 'none' }} onChange={importMapFile} /></label>
         <div className="export-menu">
@@ -283,6 +286,23 @@ export default function App() {
         </aside>
       </div>
 
+      {helpOpen && (
+        <div className="overlay" onClick={() => setHelpOpen(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <h3>Keyboard shortcuts</h3>
+            <div className="shortcut-list">
+              <div><kbd>⌘K</kbd><span>Focus search</span></div>
+              <div><kbd>C</kbd><span>Quick capture</span></div>
+              <div><kbd>E</kbd><span>Export menu</span></div>
+              <div><kbd>?</kbd><span>Toggle this help</span></div>
+              <div><kbd>Esc</kbd><span>Close overlays</span></div>
+              <div><kbd>⌘Enter</kbd><span>Save in quick capture</span></div>
+            </div>
+            <div className="row"><button className="btn" onClick={() => setHelpOpen(false)}>Close</button></div>
+          </div>
+        </div>
+      )}
+
       {captureOpen && (
         <CaptureOverlay
           onClose={() => setCaptureOpen(false)}
@@ -310,6 +330,8 @@ function CaptureOverlay({ onClose, onAddClip, onAddNote, onAddTask }: {
   const [tags, setTags] = useState('');
   const [error, setError] = useState('');
 
+  const contentRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => { contentRef.current?.focus(); }, [kind]);
   const submit = () => {
     setError('');
     try {
@@ -329,7 +351,7 @@ function CaptureOverlay({ onClose, onAddClip, onAddNote, onAddTask }: {
 
   return (
     <div className="overlay" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
+      <div className="modal" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit(); }}>
         <h3>Quick capture</h3>
         <div className="tabs">
           {(['clip', 'note', 'task'] as const).map((k) => <button key={k} className={kind === k ? 'active' : ''} onClick={() => setKind(k)}>{k}</button>)}
@@ -341,7 +363,7 @@ function CaptureOverlay({ onClose, onAddClip, onAddNote, onAddTask }: {
               <option value="text">text</option><option value="link">link</option><option value="code">code</option><option value="image">image</option>
             </select>
             <label>Content</label>
-            <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Paste text, link, or code…" />
+            <textarea ref={contentRef} value={content} onChange={(e) => setContent(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.stopPropagation(); submit(); } }} placeholder="Paste text, link, or code… (⌘Enter to save)" />
             <label>Source app</label>
             <input value={sourceApp} onChange={(e) => setSourceApp(e.target.value)} placeholder="e.g. Chrome" />
             <label>Source URL</label>
@@ -353,7 +375,7 @@ function CaptureOverlay({ onClose, onAddClip, onAddNote, onAddTask }: {
             <label>Title</label>
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" />
             <label>{kind === 'note' ? 'Body' : 'Description'}</label>
-            <textarea value={content} onChange={(e) => setContent(e.target.value)} />
+            <textarea ref={contentRef} value={content} onChange={(e) => setContent(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.stopPropagation(); submit(); } }} />
           </>
         )}
         <label>Tags (comma separated)</label>
