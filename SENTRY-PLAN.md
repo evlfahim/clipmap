@@ -29,7 +29,7 @@ TypeScript + Node (core logic as a framework-agnostic library), Vite + React web
 Core logic (capture, provenance, linking, export) lives in a separate 'clipmap-core' package with no DOM dependencies; the web app and a browser extension (Manifest V3) both consume it, so it can be wrapped as a plugin by importing the core and adding a thin UI shell.
 
 ## Steps
-- [ ] 1. Set up repo: npm init, TypeScript, Vitest, and a clipmap-core package skeleton; run tests to confirm green
+- [x] 1. Set up repo: npm init, TypeScript, Vitest, and a clipmap-core package skeleton; run tests to confirm green
 - [ ] 2. Implement clip model (id, type, content, image blob, source URL/app, timestamp, tags) with validation and unit tests
 - [ ] 3. Implement provenance capture: record source URL, app/context, and timestamp on capture; add tests for missing/unknown sources
 - [ ] 4. Implement notes and tasks models with tags and CRUD in core; add unit tests
