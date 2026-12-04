@@ -14,3 +14,4 @@ export * from './notes';
 export * from './linkage';
 export * from './search';
 export * from './export';
+export * from './storage';

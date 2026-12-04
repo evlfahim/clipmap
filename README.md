@@ -30,5 +30,17 @@ Many-to-many links between clips and notes/tasks/code snippets. `createLink`/`va
 ## Export (clipmap-core)
 `exportClipMarkdown(clip)`, `exportTaskMarkdown(task, links, clips)`, `exportMapMarkdown({ clips, notes, tasks, links, generatedAt? })` produce Markdown. `exportClipJSON(clip)` and `exportMapJSON({ ... })` produce JSON (map export includes `version` and `exportedAt`). `exportClipPDF(clip)`, `exportTaskPDF(task, links, clips)`, `exportMapPDF({ ... })` produce a dependency-free single-page-per-section PDF (Helvetica, WinAnsi-safe text).
 
+## Storage
+
+`clipmap-core` ships a local-first storage layer (`src/storage.ts`):
+
+- `ClipMapStore` — load/save/clear/import/export of the whole map (clips, notes, tasks, links).
+- `MemoryStorage` — in-memory `KeyValueDB` for tests/CLI.
+- `indexedDBAdapter(dbName)` — wraps a real `indexedDB` (or `fake-indexeddb` in tests) in the same interface.
+- `serializeMap` / `deserializeMap` — versioned JSON map files (`version`, `exportedAt`, arrays) with validation and referential-integrity checks.
+- `ClipMapStore.withIndexedDB('clipmap')` and `ClipMapStore.inMemory()` factories.
+
+The web app persists to IndexedDB on every change and supports JSON import/export via header buttons.
+
 ## Web app (apps/web)
 Vite + React + TypeScript. Consumes `clipmap-core` via the workspace. Features: clip feed with type badges and tags, provenance side panel (source app/URL, capture time, linked targets), notes/tasks tabs with link-to-clip, full-text search with highlighting, quick-capture overlay (C), export menu (E) for Markdown/JSON/PDF of the map, selected clip, or a task. Keyboard: `⌘/Ctrl+K` focuses search, `C` opens capture, `E` toggles export, `Esc` closes.

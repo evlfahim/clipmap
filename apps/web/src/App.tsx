@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   createClip, createNote, createTask, addLink, createLink,
+  ClipMapStore, serializeMap, deserializeMap,
   searchAll, highlight, describeProvenance, isUnknownSource,
   exportClipMarkdown, exportMapMarkdown, exportClipJSON, exportMapJSON,
   exportClipPDF, exportMapPDF, exportTaskMarkdown, exportTaskPDF,
@@ -34,15 +35,46 @@ export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [links, setLinks] = useState<Link[]>([]);
   const [query, setQuery] = useState('');
+  const [loaded, setLoaded] = useState(false);
+  const [storageError, setStorageError] = useState('');
+  const storeRef = useRef<ClipMapStore | null>(null);
+  if (!storeRef.current) {
+    try { storeRef.current = ClipMapStore.withIndexedDB('clipmap'); }
+    catch { storeRef.current = ClipMapStore.inMemory(); }
+  }
   const [tab, setTab] = useState<Tab>('clips');
   const [selectedClipId, setSelectedClipId] = useState<string | null>(null);
   const [captureOpen, setCaptureOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
+  // load from IndexedDB on mount
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const data = await storeRef.current!.load();
+        if (cancelled) return;
+        setClips(data.clips); setNotes(data.notes); setTasks(data.tasks); setLinks(data.links);
+        if (data.clips[0]) setSelectedClipId(data.clips[0].id);
+      } catch (e) {
+        if (!cancelled) setStorageError(e instanceof Error ? e.message : String(e));
+      } finally {
+        if (!cancelled) setLoaded(true);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  // persist on change
+  useEffect(() => {
+    if (!loaded) return;
+    storeRef.current!.save({ clips, notes, tasks, links }).catch((e) => setStorageError(e instanceof Error ? e.message : String(e)));
+  }, [clips, notes, tasks, links, loaded]);
+
   // seed demo data on first run
   useEffect(() => {
-    if (clips.length === 0 && notes.length === 0 && tasks.length === 0) {
+    if (loaded && clips.length === 0 && notes.length === 0 && tasks.length === 0) {
       const c1 = createClip({ type: 'text', content: 'Remember to ship the ClipMap MVP before Friday.', sourceUrl: 'https://example.com/notes', sourceApp: 'Chrome', tags: ['product'] });
       const c2 = createClip({ type: 'code', content: 'const map = new Map();\nmap.set("clip", clip);', sourceApp: 'VS Code', tags: ['code'] });
       const c3 = createClip({ type: 'link', content: 'https://example.com/article', sourceUrl: 'https://example.com/article', sourceApp: 'Safari', tags: ['reading'] });
@@ -55,7 +87,7 @@ export default function App() {
       setSelectedClipId(c1.id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loaded]);
 
   // keyboard shortcuts
   useEffect(() => {
@@ -102,6 +134,25 @@ export default function App() {
     }
   };
 
+  const exportMapFile = () => {
+    const json = serializeMap({ clips, notes, tasks, links });
+    download('clipmap-map.json', json, 'application/json');
+  };
+  const importMapFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = await storeRef.current!.importJSON(text);
+      setClips(data.clips); setNotes(data.notes); setTasks(data.tasks); setLinks(data.links);
+      if (data.clips[0]) setSelectedClipId(data.clips[0].id);
+      setStorageError('');
+    } catch (err) {
+      setStorageError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
   return (
     <div className="app">
       <header className="top">
@@ -110,6 +161,8 @@ export default function App() {
           <input ref={searchRef} placeholder="Search clips, notes, tasks… (⌘K)" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         <button className="btn secondary" onClick={() => setCaptureOpen(true)}>+ Capture (C)</button>
+        <button className="btn secondary" onClick={exportMapFile}>Export map</button>
+        <label className="btn secondary" style={{ cursor: 'pointer' }}>Import map<input type="file" accept="application/json" style={{ display: 'none' }} onChange={importMapFile} /></label>
         <div className="export-menu">
           <button className="btn" onClick={() => setExportOpen((v) => !v)}>Export (E)</button>
           {exportOpen && (
@@ -124,6 +177,7 @@ export default function App() {
         </div>
       </header>
 
+      {storageError && <div className="panel" style={{ marginBottom: 12, color: '#ff8a8a' }}>Storage: {storageError}</div>}
       {query.trim() && (
         <div className="panel" style={{ marginBottom: 16 }}>
           <h2>Search results ({results.length})</h2>
