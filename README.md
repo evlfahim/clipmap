@@ -49,3 +49,33 @@ Vite + React + TypeScript. Consumes `clipmap-core` via the workspace. Features: 
 Manifest V3 shell that imports `clipmap-core` and shares the same IndexedDB storage model (`clipmap` database, `clipmap-map` key). Features: quick-capture popup (paste text/link/code, auto-captures current tab URL as provenance), search across clips, click-to-delete clips, one-click Markdown/JSON map export, badge count in the toolbar.
 
 Build: `npm run build --workspace clipmap-extension` (esbuild bundles `src/popup.ts` → `dist/popup.js` and `src/background.ts` → `dist/background.js`, copies `popup.html` and `manifest.json`). Load `apps/extension/dist/` as an unpacked extension in Chrome/Edge.
+
+## Quick start
+- `npm install`
+- `npm run dev` — web app at http://localhost:5173
+- `npm test` — 100 core tests
+- `npm run build:web` — production build of the web app
+- `npm run build --workspace clipmap-extension` — build the extension into `apps/extension/dist/`
+
+## Using clipmap-core as a plugin
+`clipmap-core` is a framework-agnostic, DOM-free TypeScript library. To turn it into a plugin:
+
+1. Install/import it: `import { createClip, searchAll, exportMapMarkdown } from 'clipmap-core'` (or `npm i clipmap-core` once published).
+2. Add a thin UI shell: your own React/Vue/Svelte/plain-DOM components that call the core API and render results.
+3. Wire storage: use `ClipMapStore.inMemory()` for tests/CLI, or `ClipMapStore.withIndexedDB('clipmap')` in the browser (or pass your own `KeyValueDB` adapter).
+4. Persist on change and render from the store — the core never touches the DOM, so the same code runs in web, extension, CLI, or desktop shells.
+
+Example:
+
+```ts
+import { ClipMapStore, createClip, searchAll, exportMapMarkdown } from 'clipmap-core';
+
+const store = ClipMapStore.withIndexedDB('clipmap');
+const map = await store.load();
+map.clips.push(createClip({ type: 'text', content: 'hello', sourceApp: 'MyApp' }));
+await store.save(map);
+const results = searchAll('hello', map);
+const md = exportMapMarkdown(map);
+```
+
+The web app (`apps/web`) and the browser extension (`apps/extension`) are both reference plugins built this way.

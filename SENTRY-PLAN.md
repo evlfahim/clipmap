@@ -40,4 +40,4 @@ Core logic (capture, provenance, linking, export) lives in a separate 'clipmap-c
 - [x] 9. Wire local-first storage (IndexedDB) with load/save and JSON import/export; add integration tests
 - [x] 10. Add keyboard shortcuts (capture, search, export) and a quick-capture overlay; verify manually
 - [x] 11. Add browser extension shell (Manifest V3) that imports clipmap-core and shares the same storage model
-- [ ] 12. Write README: how to run the web app, run tests, and how to turn the core into a plugin (import clipmap-core, add UI shell)
+- [x] 12. Write README: how to run the web app, run tests, and how to turn the core into a plugin (import clipmap-core, add UI shell)
