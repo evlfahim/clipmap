@@ -264,3 +264,19 @@ export function exportTaskPDF(task: Task, links: readonly Link[] = [], clips: re
 export function exportMapPDF(input: ExportMapInput): string {
   return renderPdf(markdownToPdfLines(exportMapMarkdown(input)));
 }
+
+export function exportTaskJSON(task: Task, links: readonly Link[] = [], clips: readonly Clip[] = []): string {
+  const trail = trailForTarget(links, 'task', task.id, clips).map(({ clip, link }) => ({
+    linkId: link.id,
+    clipId: clip?.id ?? link.clipId,
+    capturedAt: clip?.provenance.capturedAt ?? null,
+    type: clip?.type ?? null,
+    title: clip ? clipTitle(clip) : null,
+  }));
+  return JSON.stringify({
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    task,
+    clipTrail: trail,
+  }, null, 2);
+}

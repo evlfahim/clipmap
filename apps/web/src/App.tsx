@@ -4,7 +4,7 @@ import {
   ClipMapStore, serializeMap, deserializeMap,
   searchAll, highlight, describeProvenance, isUnknownSource,
   exportClipMarkdown, exportMapMarkdown, exportClipJSON, exportMapJSON,
-  exportClipPDF, exportMapPDF, exportTaskMarkdown, exportTaskPDF,
+  exportClipPDF, exportMapPDF, exportTaskMarkdown, exportTaskPDF, exportTaskJSON,
   type Clip, type Note, type Task, type Link, type ClipType,
 } from 'clipmap-core';
 
@@ -131,7 +131,7 @@ export default function App() {
       const task = tasks.find((t) => t.id === taskId);
       if (!task) return;
       if (kind === 'md') download('task.md', exportTaskMarkdown(task, links, clips), 'text/markdown');
-      else if (kind === 'json') download('task.json', JSON.stringify(task, null, 2), 'application/json');
+      else if (kind === 'json') download('task.json', exportTaskJSON(task, links, clips), 'application/json');
       else download('task.pdf', new Blob([exportTaskPDF(task, links, clips)], { type: 'application/pdf' }));
     }
   };

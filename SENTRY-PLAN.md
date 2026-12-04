@@ -44,4 +44,4 @@ Core logic (capture, provenance, linking, export) lives in a separate 'clipmap-c
 - [x] 13. Point clipmap-core main/exports at built dist/ output (or add proper exports map) and verify plain Node can import 'clipmap-core'
 - [x] 14. Strip/convert markdown emphasis (e.g. '_None._') in PDF export so output is readable plain text
 - [x] 15. Add "type": "module" to the extension manifest and confirm the service worker loads as ESM
-- [ ] 16. Add a task JSON export alongside the existing Markdown/PDF task exports
+- [x] 16. Add a task JSON export alongside the existing Markdown/PDF task exports

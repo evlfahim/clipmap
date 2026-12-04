@@ -3,7 +3,7 @@ import {
   createClip, createNote, createTask, createLink,
   exportClipMarkdown, exportTaskMarkdown, exportMapMarkdown,
   exportClipJSON, exportMapJSON,
-  exportClipPDF, exportTaskPDF, exportMapPDF,
+  exportClipPDF, exportTaskPDF, exportMapPDF, exportTaskJSON,
 } from '../src/index';
 
 const clip = createClip({
@@ -16,6 +16,21 @@ const imageClip = createClip({ id: 'clip3', type: 'image', image: { data: 'aGVsb
 const note = createNote({ id: 'note1', title: 'My note', body: 'Some body text', tags: ['idea'] });
 const task = createTask({ id: 'task1', title: 'Ship it', description: 'Do the thing', tags: ['urgent'], dueDate: '2026-02-01T00:00:00.000Z' });
 const link = createLink({ id: 'link1', clipId: 'clip1', targetType: 'task', targetId: 'task1', createdAt: '2026-01-01T11:00:00.000Z' });
+
+describe('Task JSON export', () => {
+  it('exports a task with clip trail', () => {
+    const parsed = JSON.parse(exportTaskJSON(task, [link], [clip]));
+    expect(parsed.version).toBe(1);
+    expect(parsed.task.id).toBe('task1');
+    expect(parsed.clipTrail).toHaveLength(1);
+    expect(parsed.clipTrail[0].clipId).toBe('clip1');
+    expect(parsed.clipTrail[0].capturedAt).toBe('2026-01-01T10:00:00.000Z');
+  });
+  it('exports a task with no clips', () => {
+    const parsed = JSON.parse(exportTaskJSON(task, [], []));
+    expect(parsed.clipTrail).toEqual([]);
+  });
+});
 
 describe('Markdown export', () => {
   it('exports a clip', () => {
