@@ -5,7 +5,7 @@ Local-first clipboard map: captures every copy/screenshot with provenance (sourc
 ## Layout
 - `packages/clipmap-core` — framework-agnostic core library (no DOM deps)
 - `apps/web` — Vite + React web app (clip feed, provenance panel, notes/tasks, search, export)
-- Browser extension will consume the core (see SENTRY-PLAN.md)
+- `apps/extension` — Manifest V3 browser extension sharing clipmap-core and the same IndexedDB storage
 
 ## Develop
 - `npm install`
@@ -44,3 +44,8 @@ The web app persists to IndexedDB on every change and supports JSON import/expor
 
 ## Web app (apps/web)
 Vite + React + TypeScript. Consumes `clipmap-core` via the workspace. Features: clip feed with type badges and tags, provenance side panel (source app/URL, capture time, linked targets), notes/tasks tabs with link-to-clip, full-text search with highlighting, quick-capture overlay (C), export menu (E) for Markdown/JSON/PDF of the map, selected clip, or a task. Keyboard: `⌘/Ctrl+K` focuses search, `C` opens quick capture, `E` toggles export menu, `?` toggles shortcut help, `Esc` closes overlays, `⌘/Ctrl+Enter` saves from quick capture. Quick-capture overlay autofocuses the content field.
+
+## Browser extension (apps/extension)
+Manifest V3 shell that imports `clipmap-core` and shares the same IndexedDB storage model (`clipmap` database, `clipmap-map` key). Features: quick-capture popup (paste text/link/code, auto-captures current tab URL as provenance), search across clips, click-to-delete clips, one-click Markdown/JSON map export, badge count in the toolbar.
+
+Build: `npm run build --workspace clipmap-extension` (esbuild bundles `src/popup.ts` → `dist/popup.js` and `src/background.ts` → `dist/background.js`, copies `popup.html` and `manifest.json`). Load `apps/extension/dist/` as an unpacked extension in Chrome/Edge.

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "ClipMap",
+  "version": "0.1.0",
+  "description": "Local-first clipboard map: capture clips with provenance and link them to notes/tasks.",
+  "action": {
+    "default_title": "ClipMap",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "activeTab"],
+  "commands": {
+    "quick-capture": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Open ClipMap quick capture"
+    }
+  }
+}

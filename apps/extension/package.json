@@ -1,0 +1,18 @@
+{
+  "name": "clipmap-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ClipMap browser extension (Manifest V3) sharing clipmap-core",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "clipmap-core": "*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}
