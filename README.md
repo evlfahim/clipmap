@@ -20,3 +20,6 @@ Local-first clipboard map: captures every copy/screenshot with provenance (sourc
 
 ## Clip linkage (clipmap-core)
 Many-to-many links between clips and notes/tasks/code snippets. `createLink`/`validateLink` for link objects (`clipId`, `targetType: 'note'|'task'|'code'`, `targetId`, `createdAt`). `addLink` (dedupes on clip+target triple), `removeLink`, `linksForClip`, `linksForTarget`, and `trailForTarget` (ordered clip trail for a target, sorted by capture time, with optional clip lookup). Errors throw `LinkValidationError`.
+
+## Search (clipmap-core)
+`searchAll(query, { clips, notes, tasks })` performs full-text-ish search across clips, notes and tasks. Tokenizes the query, matches case-insensitively across weighted fields (titles/tags > content > provenance), returns `SearchResult[]` sorted by score with `matches` (field, start, end, term) and a `snippet` around the first match. `highlight(text, query)` splits text into `{ text, match }` segments for UI highlighting.

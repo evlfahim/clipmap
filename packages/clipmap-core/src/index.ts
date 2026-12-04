@@ -12,3 +12,4 @@ export * from './clip';
 export * from './provenance';
 export * from './notes';
 export * from './linkage';
+export * from './search';
